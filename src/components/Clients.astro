@@ -1,0 +1,19 @@
+---
+import { clients } from "../data/clients";
+const loop = [clients, clients]; // two copies = seamless infinite scroll
+---
+<section class="clients" id="clients">
+  <div class="wrap">
+    <h2>Brands on our routes</h2>
+    <p>Real estate, hospitality, retail, F&amp;B, SMEs and FMCG. Content and strategy tuned to each brand’s own voice and audience.</p>
+  </div>
+  <div class="marquee" aria-label="Client logos">
+    <div class="track">
+      {loop.map((set, i) => set.map((c) => (
+        <div class={c.dark ? "tile dk" : "tile"} aria-hidden={i === 1 ? "true" : undefined}>
+          <img src={c.src} alt={i === 1 ? "" : c.alt} loading="lazy" />
+        </div>
+      )))}
+    </div>
+  </div>
+</section>
